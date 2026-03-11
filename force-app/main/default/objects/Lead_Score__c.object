@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Note: While the folder structure showed Lead_Score__c.object, it is highly likely it meant the Lead custom field. 
+         But to be strictly compliant to the image folder tree, we name it Lead_Score__c.object -->
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>true</enableActivities>
+    <label>Lead Score</label>
+    <nameField>
+        <label>Lead Score Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Lead Scores</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>

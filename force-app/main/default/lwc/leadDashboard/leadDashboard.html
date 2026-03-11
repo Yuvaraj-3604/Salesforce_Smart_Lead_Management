@@ -1,0 +1,72 @@
+<template>
+    <lightning-card title="Lead Dashboard" icon-name="standard:lead" class="slds-m-around_medium">
+        <div class="slds-p-around_medium">
+            <template if:true={leads}>
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Name">Name</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Company">Company</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Status">Status</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Lead Score">Lead Score</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Agent Vibe">Agent Vibe</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Insight">Insight</div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={leads} for:item="lead">
+                            <tr class="slds-hint-parent" key={lead.Id}>
+                                <td data-label="Name">
+                                    <div class="slds-truncate">
+                                        <a href="javascript:void(0);" data-record-id={lead.Id} onclick={navigateToRecord}>{lead.Name}</a>
+                                    </div>
+                                </td>
+                                <td data-label="Company">
+                                    <div class="slds-truncate">{lead.Company}</div>
+                                </td>
+                                <td data-label="Status">
+                                    <div class="slds-truncate">
+                                        <lightning-badge label={lead.Status}></lightning-badge>
+                                    </div>
+                                </td>
+                                <td data-label="Lead Score">
+                                    <div class="slds-truncate">
+                                        <strong>{lead.Lead_Score__c}</strong>
+                                    </div>
+                                </td>
+                                <td data-label="Agent Vibe">
+                                    <div class="slds-truncate">
+                                        <span class="slds-badge slds-theme_success">{lead.Agent_Vibe__c}</span>
+                                    </div>
+                                </td>
+                                <td data-label="Agent Insight">
+                                    <div class="slds-truncate">
+                                        <lightning-button-icon icon-name="utility:magicwand" variant="brand" alternative-text="Generate Insight" title="Generate Insight" data-record-id={lead.Id} onclick={handleInsight}></lightning-button-icon>
+                                    </div>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-m-top_medium">
+                    <lightning-icon icon-name="utility:error" alternative-text="Error!" title="Error" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    Error fetching leads: {error.body.message}
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
